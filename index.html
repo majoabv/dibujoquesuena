@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon Slayer - Arte y Respiración</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+</head>
+<body>
+    <!-- Overlay de inicialización de audio -->
+    <div id="audio-overlay" class="audio-overlay">
+        <div class="audio-overlay-content">
+            <div class="audio-overlay-icon">🎵</div>
+            <h2>鬼滅の刃 - Arte de Respiración</h2>
+            <p>Para disfrutar de la experiencia completa con efectos de sonido dinámicos, necesitamos inicializar el sistema de audio.</p>
+            <button id="init-audio-btn" class="btn btn--primary btn--lg">
+                <span class="btn-icon">🎶</span>
+                Iniciar Audio
+            </button>
+            <div id="audio-loading" class="audio-loading hidden">
+                <div class="loading-spinner"></div>
+                <p>Inicializando sistema de audio...</p>
+            </div>
+            <div class="audio-overlay-note">
+                <small>Los navegadores requieren esta interacción para permitir el audio automático</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>鬼滅の刃 - Arte de Respiración</h1>
+            <p>Dibuja y siente la melodía de las técnicas de respiración</p>
+            <div id="audio-status" class="audio-status hidden">
+                <span class="status status--success">🎵 Audio Activo</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <aside class="control-panel card">
+                <div class="control-section">
+                    <h3>Técnica de Respiración</h3>
+                    <select id="breathing-technique" class="form-control">
+                        <option value="water">Respiración de Agua</option>
+                        <option value="fire">Respiración de Fuego</option>
+                        <option value="thunder">Respiración del Trueno</option>
+                        <option value="stone">Respiración de Piedra</option>
+                    </select>
+                    <p id="technique-description" class="technique-description">Sonidos fluidos y ondulantes</p>
+                </div>
+
+                <div class="control-section">
+                    <h3>Colores</h3>
+                    <div class="color-palette">
+                        <button class="color-btn" data-color="#FF6B35" style="background-color: #FF6B35;"></button>
+                        <button class="color-btn" data-color="#4A90E2" style="background-color: #4A90E2;"></button>
+                        <button class="color-btn" data-color="#8A2BE2" style="background-color: #8A2BE2;"></button>
+                        <button class="color-btn" data-color="#FFD700" style="background-color: #FFD700;"></button>
+                        <button class="color-btn" data-color="#DC143C" style="background-color: #DC143C;"></button>
+                        <button class="color-btn" data-color="#2E8B57" style="background-color: #2E8B57;"></button>
+                        <button class="color-btn" data-color="#000000" style="background-color: #000000;"></button>
+                        <button class="color-btn active" data-color="#FFFFFF" style="background-color: #FFFFFF;"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Tamaño del Pincel</h3>
+                    <input type="range" id="brush-size" class="form-control" min="2" max="30" value="10">
+                    <span id="brush-size-display">10px</span>
+                </div>
+
+                <div class="control-section">
+                    <h3>Audio</h3>
+                    <div class="audio-controls">
+                        <label for="volume-control" class="form-label">Volumen</label>
+                        <input type="range" id="volume-control" class="form-control" min="0" max="100" value="50">
+                        <div class="audio-control-buttons">
+                            <button id="audio-toggle" class="btn btn--secondary">🔊 Audio ON</button>
+                            <button id="reinit-audio-btn" class="btn btn--outline btn--sm hidden">Reactivar Audio</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <button id="clear-canvas" class="btn btn--primary btn--full-width">Limpiar Canvas</button>
+                </div>
+
+                <div class="status-info">
+                    <div class="status status--info">
+                        <span id="drawing-status">Esperando inicialización de audio...</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <div class="canvas-container">
+                <div id="p5-canvas"></div>
+                <div class="canvas-overlay">
+                    <div class="instructions">
+                        <p>🎨 Dibuja con el mouse para crear arte</p>
+                        <p>🎵 La altura cambia el tono, la velocidad cambia el volumen</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Inspirado en 鬼滅の刃 (Demon Slayer) - Una experiencia artística interactiva</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
